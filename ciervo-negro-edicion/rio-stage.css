@@ -1,0 +1,198 @@
+/*
+  CIERVO NEGRO — stage de diseño, plantilla Rio
+  Pegar en: Tienda online → Diseño → el BORRADOR → Edición avanzada de CSS → Probar CSS
+  Reemplazá lo que haya en ese campo. No lo sumes al CSS viejo del tema oscuro.
+  No pulses Publicar hasta revisar home, listado, ficha, carrito y celular.
+
+  Paleta: beige de fondo, marrón de texto, celeste de acento.
+  El logo negro se lee sobre barra beige. Negro y blanco quedan para el logo y detalles.
+  Los colores de base se cargan primero en el editor. Este archivo afina lo que el editor no alcanza.
+*/
+
+:root {
+  --cn-beige: #f3ede4;
+  --cn-beige-deep: #e7ddd0;
+  --cn-brown: #3c2a22;
+  --cn-brown-soft: #8a7368;
+  --cn-celeste: #8fd0dc;
+  --cn-celeste-ink: #1e6a7a;
+  --cn-paper: #fffcf8;
+}
+
+/* Barra siempre clara: el logo es negro y sobre el ciervo se pierde */
+.js-head-main,
+.js-head-main.head-transparent,
+.js-head-main.head-transparent-on-section {
+  background-color: var(--cn-beige-deep) !important;
+  background-image: none !important;
+  color: var(--cn-brown) !important;
+  box-shadow: 0 1px 0 rgba(60, 42, 34, 0.08);
+}
+
+.js-head-main a,
+.js-head-main .utilities-link,
+.js-head-main .utilities-item {
+  color: var(--cn-brown) !important;
+}
+
+.js-head-main svg {
+  fill: currentColor;
+}
+
+.js-head-main .badge-amount {
+  background: var(--cn-celeste-ink);
+  color: var(--cn-paper);
+}
+
+.logo-img {
+  max-height: 46px;
+  width: auto;
+}
+
+/* Aire bajo la foto y títulos de sección más de marca */
+.section-slider-home + .section-featured-home,
+.section-slider-home + .section-banners-home {
+  padding-top: 36px;
+}
+
+.section-featured-home,
+.section-banners-home,
+.section-video-home {
+  padding-bottom: 12px;
+}
+
+.section-title {
+  color: var(--cn-brown);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 22px !important;
+}
+
+/* Fotos de distinto tamaño se ven parejas hasta que el cliente unifique los archivos */
+.product-item-image-container,
+.item-image {
+  background: #efe8df;
+}
+
+.product-item-image,
+.js-item-image {
+  object-fit: cover;
+}
+
+.item-name {
+  color: var(--cn-brown);
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+}
+
+/* Precio vigente en celeste. El tachado se estiliza, pero no se fuerza:
+   Rio esconde el compare en $0,00 y hay que dejarlo escondido. */
+.item-price,
+.js-price-display {
+  color: var(--cn-celeste-ink);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.js-compare-price-display.price-compare {
+  color: var(--cn-brown-soft);
+  font-size: 0.92em;
+  font-weight: 500;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  opacity: 1;
+  margin-right: 8px;
+}
+
+/* Etiquetas 4x3 / envío: celeste con texto marrón, no un bloque negro */
+.label.label-accent,
+.js-promotion-label-private,
+.js-shipping-label-private {
+  background: var(--cn-celeste);
+  color: var(--cn-brown);
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+
+/* Menú lateral: tres padres y ~20 clubes, más fáciles de tocar */
+.modal-nav-hamburger .nav-list-link {
+  padding-top: 13px;
+  padding-bottom: 13px;
+  letter-spacing: 0.04em;
+  color: var(--cn-brown);
+}
+
+.modal-nav-hamburger .nav-item.item-with-subitems > .nav-list-link {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.82rem;
+}
+
+.nav-list-panel .nav-list-link {
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 0.95rem;
+}
+
+/* Barra nativa de “te faltan $X para envío gratis”, cuando el descuento está activo */
+.bar-progress,
+.js-bar-progress {
+  background: var(--cn-celeste-ink) !important;
+  height: 8px;
+  border-radius: 99px;
+}
+
+.js-free-shipping-message,
+.js-shipping-message {
+  color: var(--cn-brown);
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+/* Aviso de packaging: pegar el HTML de la ficha con class="packaging-note" */
+.packaging-note {
+  display: block;
+  margin: 18px 0 8px;
+  padding: 14px 16px;
+  background: var(--cn-celeste);
+  color: var(--cn-brown);
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.packaging-note a {
+  color: var(--cn-brown);
+  text-decoration: underline;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--cn-celeste-ink);
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .logo-img {
+    max-height: 36px;
+  }
+
+  .section-slider-home + .section-featured-home,
+  .section-slider-home + .section-banners-home {
+    padding-top: 22px;
+  }
+
+  .section-title {
+    letter-spacing: 0.1em;
+    margin-bottom: 16px !important;
+  }
+
+  .modal-nav-hamburger .nav-list-link {
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+}
